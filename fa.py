@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 
 try:
   with open("dataFA.json", "r") as file:
@@ -13,15 +14,12 @@ except FileNotFoundError:
   "dataPengeluaran": {}, #menyimpan data pengeluaran {nama: nominal}
   "totalPengeluaran": 0, #menyimpan total dari seluruh pengeluaran
   "targetTabungan": 0, #menyimpan target tabungan
-  "riwayat": f"Belum ada riwayat apapun." #mencatat riwayat terakhir
+  "riwayat": [] #mencatat riwayat 3 terakhir
   }
   
   with open("dataFA.json", "w") as file:
     json.dump(data, file, indent=4)
-
-
-  
-
+    
 
 #!!FUNCTION DISINI:
 def tambahPemasukan():
@@ -32,11 +30,12 @@ def tambahPemasukan():
     
     data["totalPemasukkan"] += data["pemasukkan"]
 
-    data["riwayat"] = f"Saldo terakhir: {data["saldo"]:,}\nPemasukkan terakhir: {data["pemasukkan"]:,}\nPengeluaran terakhir: {data["nominalPengeluaran"]:,} ({data["namaPengeluaran"]})\nTarget Tabungan: {data["targetTabungan"]:,}\nAktivitas terakhir: \n Menambah pemasukkan"
-
+    riwayat("Menambah pemasukkan", data["pemasukkan"])
     simpan()
+
+    print("<Pemasukkan berhasil ditambahkan>")
   else:
-    print("Pemasukkan tidak valid!")
+    print("<Pemasukkan tidak valid!>")
     
 def tambahPengeluaran():
   namaPengeluaran = input("Masukkan nama pengeluaran: ")
@@ -45,9 +44,9 @@ def tambahPengeluaran():
     nominalPengeluaran = int(input("Nominal: "))
 
     if nominalPengeluaran <= 0:
-      print("Pengeluaran harus diatas 0!")
+      print("<Pengeluaran harus diatas 0!>")
     elif nominalPengeluaran > data["saldo"]:
-      print("Saldo tidak cukup!")
+      print("<Saldo tidak cukup!>")
     else:
       #kode untuk jika ga ada yang salah:
       data["saldo"] -= nominalPengeluaran
@@ -61,11 +60,13 @@ def tambahPengeluaran():
         data["dataPengeluaran"][namaPengeluaran] = nominalPengeluaran
       data["totalPengeluaran"] += nominalPengeluaran
 
-      data["riwayat"] = f"Saldo terakhir: {data["saldo"]:,}\nPemasukkan terakhir: {data["pemasukkan"]:,}\nPengeluaran terakhir: {data["nominalPengeluaran"]:,} ({data["namaPengeluaran"]})\nTarget Tabungan: {data["targetTabungan"]:,}\nAktivitas terakhir: \n Menambah pengeluaran"
-
+      formatRiwayat = f"{data["nominalPengeluaran"]} ({data["namaPengeluaran"]})"
+      riwayat("Menambah pengeluaran", formatRiwayat)
       simpan()
+
+      print("<Pengeluaran berhasil ditambahkan>")
   else:
-    print("Nama pengeluaran tidak valid!")
+    print("<Nama pengeluaran tidak valid!>")
       
 def tambahTargetTabungan():
   targetTabungan = int(input("Masukkan target tabungan: "))
@@ -73,14 +74,19 @@ def tambahTargetTabungan():
   if targetTabungan > 0:
     data["targetTabungan"] = targetTabungan
     
-    data["riwayat"] = f"Saldo terakhir: {data["saldo"]:,}\nPemasukkan terakhir: {data["pemasukkan"]:,}\nPengeluaran terakhir: {data["nominalPengeluaran"]:,} ({data["namaPengeluaran"]})\nTarget Tabungan: {data["targetTabungan"]:,}\nAktivitas terakhir: \n Menambah target tabungan"
-
+    riwayat("Mengubah target tabungan", data["targetTabungan"])
     simpan()
+
+    print("<Target tabungan berhasil \ndiperbarui>")
   else:
-    print("Target tabungan tidak valid!")
+    print("<Target tabungan tidak valid!>")
     
 def lihatRiwayatTerakhir():
-  print(data["riwayat"])
+  if len(data["riwayat"]) == 0:
+    print("<Belum ada riwayat apapun>")
+  else:
+    for i in range(len(data["riwayat"])):
+      print(data["riwayat"][i])
   
 def lihatProgressTabungan():
   try:
@@ -106,7 +112,7 @@ def lihatProgressTabungan():
     print(f"Progress: {persentaseTabungan:.2f}%")
     print(f"Status: {statusTabungan}")
   except ZeroDivisionError:
-    print("Target tabungan belum ditentukan!")
+    print("<Target tabungan belum ditentukan!>")
   
 def laporanKeuangan():
   if data["totalPemasukkan"] > 0:
@@ -134,7 +140,7 @@ def laporanKeuangan():
     print(f"Persentase Saldo: {persentaseSaldo:.2f}%")
     print("---------------------------------")
   else:
-    print("Belum ada pemasukkan!")
+    print("<Belum ada pemasukkan!>")
 
     
   if data["dataPengeluaran"]: #ngecek apakah dataPengeluaran ada datanya atau kosong 
@@ -171,7 +177,7 @@ def laporanKeuangan():
     analisisPengeluaran(rasioTerbesar, namaTerbesar)
     print("=================================")
   else:
-    print("Belum ada data pengeluaran!")
+    print("<Belum ada data pengeluaran!>")
 
 def hapusSeluruhData():
   global data
@@ -187,7 +193,7 @@ def hapusSeluruhData():
     "dataPengeluaran": {}, #menyimpan data pengeluaran {nama: nominal}
     "totalPengeluaran": 0, #menyimpan total dari seluruh pengeluaran
     "targetTabungan": 0, #menyimpan target tabungan
-    "riwayat": f"Belum ada riwayat apapun." #mencatat riwayat terakhir
+    "riwayat": [] #mencatat riwayat terakhir
     }
 
     with open("dataFA.json", "w") as file:
@@ -199,17 +205,13 @@ def hapusSeluruhData():
     print("<Dibatalkan>")
   else:
     print("Masukkan y/n!")
-  
-  with open("dataFA.json", "w") as file:
-    json.dump(data, file, indent=4)
-
 
 #Function tambahan:
 def validasi(fungsi, menu):
   try:
     fungsi()
   except ValueError:
-    print(f"{menu} tidak valid!")
+    print(f"<{menu} tidak valid!>")
     
 
 def menu():
@@ -260,6 +262,16 @@ def analisisPengeluaran(rasioTerbesar, namaTerbesar):
   else:
     print(f"\nPengeluaran terbesar berasal \ndari kategori {namaTerbesar}, \nsebesar {rasioTerbesar:.2f}% dari total \npengeluaran.")
 
+def riwayat(keterangan, nilai):
+  sekarang = datetime.now()
+  waktu = sekarang.strftime("%y/%m/%d, %H.%M.%S")
+  
+  isiRiwayat = f"{waktu}:\n{keterangan}\nNominal: {nilai}"
+  data["riwayat"].insert(0, isiRiwayat)
+  #pengecekan apakah riwayat melebihi batas (3)
+  if len(data["riwayat"]) > 3:
+    data["riwayat"].pop()
+  
 #!!KODE INTI:
 while True:
   menu()
@@ -290,4 +302,4 @@ while True:
   elif pilihan == "0":
     break
   else:
-    print("Menu tidak ditemukan!")
+    print("<Menu tidak ditemukan!>")
