@@ -1,10 +1,10 @@
-# Financial Aura
+## Financial Aura
 
 Financial Aura adalah program pengelolaan keuangan sederhana yang dibuat menggunakan Python.
 
 Project ini dibuat sebagai latihan pemrograman untuk mempelajari penggunaan fungsi, dictionary, percabangan, perulangan, serta penyimpanan data menggunakan JSON.
 
-Fitur
+# Fitur
 
 - Menambahkan pemasukan
 - Menambahkan pengeluaran
@@ -16,12 +16,12 @@ Fitur
 - Menganalisis pengeluaran terbesar
 - Menyimpan data menggunakan file JSON
 
-Teknologi
+# Teknologi
 
 - Python
 - JSON
 
-Cara Menjalankan
+# Cara Menjalankan
 
 Pastikan Python versi 3.12 atau lebih baru sudah terpasang.
 
@@ -51,13 +51,13 @@ python fa.py
 
 File dan folder project akan otomatis diunduh ke perangkat setelah proses cloning selesai.
 
-Penyimpanan Data
+# Penyimpanan Data
 
 Financial Aura menggunakan file JSON untuk menyimpan data keuangan secara lokal pada perangkat pengguna.
 
 Data yang tersimpan dapat digunakan kembali ketika program dijalankan kembali, sehingga pengguna tidak perlu memasukkan seluruh data dari awal.
 
-# Tentang Project
+## Tentang Project
 
 Saya sebagai programmer pemula sekaligus pelajar SMK melihat bahwa sebagian siswa maupun orang dewasa masih mengalami kesulitan dalam memantau kondisi keuangan mereka.
 
