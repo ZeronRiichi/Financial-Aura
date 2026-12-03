@@ -30,7 +30,8 @@ def tambahPemasukan():
     
     data["totalPemasukkan"] += data["pemasukkan"]
 
-    riwayat("Menambah pemasukkan", data["pemasukkan"])
+    formatAngka = f"{data["pemasukkan"]:,}"
+    riwayat("Menambah pemasukkan", formatAngka)
     simpan()
 
     print("<Pemasukkan berhasil ditambahkan>")
@@ -60,7 +61,7 @@ def tambahPengeluaran():
         data["dataPengeluaran"][namaPengeluaran] = nominalPengeluaran
       data["totalPengeluaran"] += nominalPengeluaran
 
-      formatRiwayat = f"{data["nominalPengeluaran"]} ({data["namaPengeluaran"]})"
+      formatRiwayat = f"{data["nominalPengeluaran"]:,} ({data["namaPengeluaran"]})"
       riwayat("Menambah pengeluaran", formatRiwayat)
       simpan()
 
@@ -73,8 +74,9 @@ def tambahTargetTabungan():
 
   if targetTabungan > 0:
     data["targetTabungan"] = targetTabungan
-    
-    riwayat("Mengubah target tabungan", data["targetTabungan"])
+
+    formatAngka = f"{data["targetTabungan"]:,}"
+    riwayat("Mengubah target tabungan", formatAngka)
     simpan()
 
     print("<Target tabungan berhasil \ndiperbarui>")
@@ -88,8 +90,28 @@ def lihatRiwayatTerakhir():
     for i in range(len(data["riwayat"])):
       print(data["riwayat"][i])
   
-def lihatProgressTabungan():
+def lihatData():
+  if data["totalPemasukkan"]:
+    #Tampilkan Data:
+    #total pemasukkan:
+    print(f"Total Pemasukkan: {data["totalPemasukkan"]:,}")
+  else:
+    print("<Belum ada pemasukkan!>")
+    #saldo
+  print(f"Saldo: {data["saldo"]:,}")
+  print("---------------------------------")
+    #pengeluaran
+  if data["dataPengeluaran"]:
+    print("Pengeluaran:")
+    for nama, nominal in data["dataPengeluaran"].items():
+      print(f"{nama}: {nominal:,}")
+    print(f"Total: {data["totalPengeluaran"]:,}")
+    print("---------------------------------")
+  else:
+    print("<Belum ada pengeluaran!>")
+    #target tabungan
   try:
+    #menghitung persentase progress tabungan
     persentaseTabungan = (data["saldo"] / data["targetTabungan"]) * 100
 
     if persentaseTabungan > 100:
@@ -106,13 +128,13 @@ def lihatProgressTabungan():
       statusTabungan = "Belum ada progress!"
     else:
       statusTabungan = "Saldo tidak valid!"
-      
-    print(f"Saldo: {data["saldo"]:,}")
     print(f"Target Tabungan: {data["targetTabungan"]:,}")
+    #progress
     print(f"Progress: {persentaseTabungan:.2f}%")
+    #status
     print(f"Status: {statusTabungan}")
   except ZeroDivisionError:
-    print("<Target tabungan belum ditentukan!>")
+    print("<Target tabungan belum\nditentukan!>")
   
 def laporanKeuangan():
   if data["totalPemasukkan"] > 0:
@@ -222,7 +244,7 @@ def menu():
   print("2. Tambah pengeluaran")
   print("3. Tambah target tabungan")
   print("4. Lihat riwayat terakhir")
-  print("5. Lihat progress tabungan")
+  print("5. Lihat data")
   print("6. Laporan keuangan")
   print("7. Hapus seluruh data")
   print("0. Keluar")
@@ -265,7 +287,6 @@ def analisisPengeluaran(rasioTerbesar, namaTerbesar):
 def riwayat(keterangan, nilai):
   sekarang = datetime.now()
   waktu = sekarang.strftime("%y/%m/%d, %H.%M.%S")
-  
   isiRiwayat = f"{waktu}:\n{keterangan}\nNominal: {nilai}"
   data["riwayat"].insert(0, isiRiwayat)
   #pengecekan apakah riwayat melebihi batas (3)
@@ -291,7 +312,7 @@ while True:
     lihatRiwayatTerakhir()
     
   elif pilihan == "5":
-    lihatProgressTabungan()
+    lihatData()
 
   elif pilihan == "6":
     laporanKeuangan()
