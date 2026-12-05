@@ -94,18 +94,18 @@ def lihatData():
   if data["totalPemasukkan"]:
     #Tampilkan Data:
     #total pemasukkan:
-    print(f"Total Pemasukkan: {data["totalPemasukkan"]:,}")
+    print(f"Total Pemasukkan: Rp.{data["totalPemasukkan"]:,}")
   else:
     print("<Belum ada pemasukkan!>")
     #saldo
-  print(f"Saldo: {data["saldo"]:,}")
+  print(f"Saldo: Rp.{data["saldo"]:,}")
   print("---------------------------------")
     #pengeluaran
   if data["dataPengeluaran"]:
     print("Pengeluaran:")
     for nama, nominal in data["dataPengeluaran"].items():
-      print(f"{nama}: {nominal:,}")
-    print(f"Total: {data["totalPengeluaran"]:,}")
+      print(f"{nama}: Rp.{nominal:,}")
+    print(f"Total: Rp.{data["totalPengeluaran"]:,}")
     print("---------------------------------")
   else:
     print("<Belum ada pengeluaran!>")
@@ -128,7 +128,7 @@ def lihatData():
       statusTabungan = "Belum ada progress!"
     else:
       statusTabungan = "Saldo tidak valid!"
-    print(f"Target Tabungan: {data["targetTabungan"]:,}")
+    print(f"Target Tabungan: Rp.{data["targetTabungan"]:,}")
     #progress
     print(f"Progress: {persentaseTabungan:.2f}%")
     #status
@@ -154,9 +154,9 @@ def laporanKeuangan():
     print("=================================")
     print("[1] KESEHATAN FINANSIAL")
     print("---------------------------------")
-    print(f"Total pemasukkan: {data["totalPemasukkan"]:,}")
-    print(f"Total pengeluaran: {data["totalPengeluaran"]:,}")
-    print(f"Saldo: {data["saldo"]:,}")
+    print(f"Total pemasukkan: Rp.{data["totalPemasukkan"]:,}")
+    print(f"Total pengeluaran: Rp.{data["totalPengeluaran"]:,}")
+    print(f"Saldo: Rp.{data["saldo"]:,}")
     
     print(f"\nPersentase Pengeluaran: {persentasePengeluaran:.2f}%")
     print(f"Persentase Saldo: {persentaseSaldo:.2f}%")
@@ -287,7 +287,7 @@ def analisisPengeluaran(rasioTerbesar, namaTerbesar):
 def riwayat(keterangan, nilai):
   sekarang = datetime.now()
   waktu = sekarang.strftime("%y/%m/%d, %H.%M.%S")
-  isiRiwayat = f"{waktu}:\n{keterangan}\nNominal: {nilai}"
+  isiRiwayat = f"{waktu}:\n{keterangan}\nNominal: Rp.{nilai}"
   data["riwayat"].insert(0, isiRiwayat)
   #pengecekan apakah riwayat melebihi batas (3)
   if len(data["riwayat"]) > 3:
